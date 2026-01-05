@@ -1,0 +1,150 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #e3f2fd;
+  margin: 0;
+  padding: 2rem;
+}
+
+.contenedor {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  max-width: 920px;
+  margin: auto;
+}
+
+h2 {
+  margin-bottom: 1.5rem;
+  color: #0d47a1;
+  text-align: center;
+}
+
+/* Tabla */
+.tabla-responsive {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+.tabla-heroe {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid #bbdefb;
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 0.9rem;
+}
+
+.tabla-heroe thead {
+  background-color: #1976d2;
+  color: #ffffff;
+}
+
+.tabla-heroe th,
+.tabla-heroe td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #e3f2fd;
+}
+
+.tabla-heroe tbody tr:hover {
+  background-color: #e3f2fd;
+}
+
+/* Botones de tabla */
+.btn {
+  padding: 0.4rem 0.7rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.editar {
+  background-color: #fdd835;
+  color: #000;
+}
+
+.eliminar {
+  background-color: #ef5350;
+  color: white;
+}
+
+.btn-agregar {
+  background-color: #1e88e5;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Paginación */
+.paginacion {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.paginacion button {
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: none;
+  background-color: #64b5f6;
+  color: white;
+  margin: 0 4px;
+  cursor: pointer;
+}
+
+.paginacion button:disabled {
+  background-color: #bbdefb;
+  cursor: not-allowed;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 123, 255, 0.2);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-contenido {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.input-modal {
+  display: block;
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.8rem;
+  font-size: 1rem;
+  border: 1px solid #90caf9;
+  border-radius: 10px;
+}
+
+.botones-modal {
+  display: flex;
+  justify-content: space-between;
+}
+
+.guardar {
+  background-color: #388e3c;
+  color: white;
+}
+
+.cancelar {
+  background-color: #9e9e9e;
+  color: white;
+}

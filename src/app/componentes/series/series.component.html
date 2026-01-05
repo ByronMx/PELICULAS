@@ -1,0 +1,28 @@
+<div class="container">
+    <h2>Listado de series</h2>
+    <table class="Tabla Peliculas">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>ID_SERIE</th>
+                <th>NOMBRE</th>
+                <th>DESCRIPCION</th>
+                <th>CATEGORIA</th>
+                <th>AÑO</th>
+                <th>DURACION</th>
+                <th>CLASIFICACION</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let series of serie">
+                <td>{{series.id_serie}}</td>
+                <td>{{series.nombre}}</td>
+                <td>{{series.descripcion}}</td>
+                <td>{{series.categoria}}</td>
+                <td>{{series.ano}}</td>
+                <td>{{series.episodios}}</td>
+                <td>{{series.calificacion}}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

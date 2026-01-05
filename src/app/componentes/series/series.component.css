@@ -1,0 +1,273 @@
+/* Contenedor principal estilo Netflix */
+.container {
+  margin-left: 250px; /* Mismo ancho que el sidebar */
+  padding: 40px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+  color: #ffffff;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* Título principal */
+.container h2 {
+  color: #e50914;
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px rgba(229, 9, 20, 0.7);
+  padding-bottom: 15px;
+  border-bottom: 3px solid #333;
+  position: relative;
+}
+
+.container h2::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 100px;
+  height: 3px;
+  background: #e50914;
+  box-shadow: 0 0 15px rgba(229, 9, 20, 0.8);
+}
+
+/* Tabla estilo Netflix */
+.Tabla.Peliculas {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: rgba(20, 20, 20, 0.95);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+  border: 1px solid #333;
+  backdrop-filter: blur(10px);
+}
+
+/* Cabecera de la tabla */
+.Tabla.Peliculas thead {
+  background: linear-gradient(135deg, #e50914 0%, #8f060d 100%);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.Tabla.Peliculas th {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  padding: 20px 18px;
+  text-align: left;
+  border-bottom: 3px solid #8f060d;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+.Tabla.Peliculas th::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.Tabla.Peliculas th:hover::before {
+  left: 100%;
+}
+
+/* Filas de la tabla */
+.Tabla.Peliculas tbody tr {
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-bottom: 1px solid #333;
+  position: relative;
+  background: rgba(30, 30, 30, 0.6);
+}
+
+.Tabla.Peliculas tbody tr:hover {
+  background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 8px 30px rgba(229, 9, 20, 0.3);
+  z-index: 2;
+}
+
+.Tabla.Peliculas tbody tr:nth-child(even) {
+  background: rgba(35, 35, 35, 0.6);
+}
+
+.Tabla.Peliculas tbody tr:nth-child(even):hover {
+  background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+}
+
+/* Celdas */
+.Tabla.Peliculas td {
+  padding: 18px;
+  color: #e5e5e5;
+  font-size: 14px;
+  font-weight: 500;
+  border-bottom: 1px solid #333;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.Tabla.Peliculas tr:hover td {
+  color: #ffffff;
+}
+
+.Tabla.Peliculas td:first-child {
+  font-weight: 700;
+  color: #e50914;
+}
+
+/* Efecto de brillo en hover para filas */
+.Tabla.Peliculas tbody tr::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.8s ease;
+}
+
+.Tabla.Peliculas tbody tr:hover::after {
+  left: 100%;
+}
+
+/* Scroll para tablas largas */
+.Tabla.Peliculas {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+/* Scrollbar personalizado */
+.Tabla.Peliculas::-webkit-scrollbar {
+  width: 10px;
+}
+
+.Tabla.Peliculas::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: 5px;
+}
+
+.Tabla.Peliculas::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #e50914 0%, #8f060d 100%);
+  border-radius: 5px;
+  border: 2px solid #1a1a1a;
+}
+
+.Tabla.Peliculas::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #ff1a25 0%, #b8070f 100%);
+}
+
+/* Animaciones */
+.Tabla.Peliculas {
+  animation: netflixFadeIn 0.8s ease-out;
+}
+
+@keyframes netflixFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.Tabla.Peliculas tbody tr {
+  animation: slideInRow 0.6s ease-out forwards;
+  opacity: 0;
+  transform: translateX(-30px);
+}
+
+@keyframes slideInRow {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Retraso escalonado para las filas */
+.Tabla.Peliculas tbody tr:nth-child(1) { animation-delay: 0.1s; }
+.Tabla.Peliculas tbody tr:nth-child(2) { animation-delay: 0.2s; }
+.Tabla.Peliculas tbody tr:nth-child(3) { animation-delay: 0.3s; }
+.Tabla.Peliculas tbody tr:nth-child(4) { animation-delay: 0.4s; }
+/* ... y así sucesivamente */
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .container {
+    margin-left: 200px;
+    padding: 30px;
+  }
+  
+  .Tabla.Peliculas th,
+  .Tabla.Peliculas td {
+    padding: 15px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    margin-left: 0;
+    padding: 20px;
+  }
+  
+  .container h2 {
+    font-size: 28px;
+    text-align: center;
+  }
+  
+  .Tabla.Peliculas {
+    font-size: 12px;
+    border-radius: 12px;
+  }
+  
+  .Tabla.Peliculas th,
+  .Tabla.Peliculas td {
+    padding: 12px 8px;
+  }
+  
+  /* Ocultar columnas menos importantes en móviles */
+  .Tabla.Peliculas th:nth-child(4),
+  .Tabla.Peliculas td:nth-child(4),
+  .Tabla.Peliculas th:nth-child(7),
+  .Tabla.Peliculas td:nth-child(7) {
+    display: none;
+  }
+}
+
+/* Efecto de carga skeleton */
+.skeleton-row {
+  animation: skeletonLoading 1.5s infinite ease-in-out;
+}
+
+@keyframes skeletonLoading {
+  0% { background-color: #2a2a2a; }
+  50% { background-color: #3a3a3a; }
+  100% { background-color: #2a2a2a; }
+}
+
+/* Mensaje cuando no hay datos */
+.no-data {
+  text-align: center;
+  color: #b3b3b3;
+  font-style: italic;
+  padding: 40px;
+  background: rgba(40, 40, 40, 0.5);
+  border-radius: 12px;
+  font-size: 18px;
+}

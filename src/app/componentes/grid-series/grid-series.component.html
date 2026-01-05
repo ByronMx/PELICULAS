@@ -1,0 +1,73 @@
+
+<div class = "contenedor">
+<h2>Gestion de Peliculas</h2>
+<button class="btn-agregar" (click)="abrirModal()"> + Agregar Serie</button>
+
+    <div class="tabla-responsive">
+        <table class="tabla-heroe">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>ID_SERIE</th>
+                    <th>NOMBRE</th>
+                    <th>DESCRIPCION</th>
+                    <th>CATEGORIA</th>
+                    <th>AÑO</th>
+                    <th>EPISODIOS</th>
+                    <th>CALIFICACION</th>
+                    <th>ACCION</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let poder of poderesPaginados; let i=index">
+                        <td>{{(paginaActual - 1)*elementosPorPagina + i + 1}}</td>
+                        <td>{{poder.id_serie}}</td>
+                        <td>{{poder.nombre}}</td>
+                        <td>{{poder.descripcion}}</td>
+                        <td>{{poder.categoria}}</td>
+                        <td>{{poder.ano}}</td>
+                        <td>{{poder.episodios}}</td>
+                        <td>{{poder.calificacion}}</td>
+                        <td>
+                            <button class="btn editar"(click)="abrirModal(poder)">
+                                <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/icons/pencil.svg" 
+                                alt="Editar" width="20" height="20">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                            <button class="btn eliminar"(click)="eliminar(poder)">
+                                <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/icons/trash.svg"
+                                alt="Eliminar" width="20" height="20"> 
+                            </button>
+                        </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <!--Paginacion-->
+    <div class="paginacion">
+        <button (click)="paginaAnterior()"[disabled]="paginaActual ===1"> ◀ </button>
+        <span>Paginas{{paginaActual}} de {{totalPaginas}}</span>
+        <button (click)="paginaSiguiente()"[disabled]="paginaActual===totalPaginas"> ▶ </button>
+    </div>
+
+     <!--Modal-->
+     <div class="modal-backdrop " *ngIf="mostrarModal">
+        <div class="modal-contenido">
+            <h3>AGREGAR SERIE</h3>
+            <input class="input-modal" type="text" placeholder="NOMBRE"[(ngModel)] ="nuevo.nombre"/>
+            <input class="input-modal" type="text" placeholder="DESCRIPCION"[(ngModel)] = "nuevo.descripcion"/>
+            <input class="input-modal" type="text" placeholder="CATEGORIA"[(ngModel)] = "nuevo.categoria"/>
+            <input class="input-modal" type="text" placeholder="AÑO"[(ngModel)] = "nuevo.ano"/>
+            <input class="input-modal" type="text" placeholder="EPISODIOS"[(ngModel)] = "nuevo.episodios"/>
+            <input class="input-modal" type="text" placeholder="CALIFICACION"[(ngModel)] = "nuevo.calificacion"/>
+
+            <div class="botones-modal">
+                <button class="btn guardar" (click)="guardar()">Guardar</button>
+                <button class="btn cancelar" (click)="cerrarModal()">Cancelar</button>
+            </div>
+
+        </div>
+     </div>
+
+
+</div>
